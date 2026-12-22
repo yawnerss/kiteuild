@@ -1,0 +1,38 @@
+# .buildkite/pipeline.yml
+steps:
+  - label: "Node App Runner — instance {{matrix.instance}}"
+    timeout_in_minutes: 360
+    env:
+      INSTANCE: "{{matrix.instance}}"
+    agents:
+      # Change to your self-hosted queue key, or the Buildkite hosted queue key.
+      queue: "default"
+    matrix:
+      setup:
+        instance:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - "5"
+          - "6"
+          - "7"
+          - "8"
+          - "9"
+          - "10"
+          - "11"
+          - "12"
+          - "13"
+          - "14"
+          - "15"
+          - "16"
+          - "17"
+          - "18"
+          - "19"
+          - "20"
+    plugins:
+      - docker#v5.15.0:
+          image: "alpine:3.20"
+          always-pull: true
+          workdir: /workdir
+    command: "apk add --no-cache bash curl git nodejs npm build-base python3 && bash .buildkite/run_node.sh"
