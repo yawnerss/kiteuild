@@ -6,8 +6,6 @@ INSTANCE="${INSTANCE:-1}"
 echo "Node: $(node --version) | npm: $(npm --version)"
 echo "=== Instance ${INSTANCE} / 20 ==="
 
-# Buildkite checks out the pipeline repo into /workdir.
-# If this repo is new2 itself, use it. Otherwise clone new2 once.
 if [ -f "package.json" ]; then
   WORKDIR="$PWD"
 else
@@ -31,7 +29,6 @@ fi
 git config --global --add safe.directory "$WORKDIR" 2>/dev/null || true
 cd "$WORKDIR"
 
-# ~5h50m of runtime; step timeout is 360 minutes, leaving buffer.
 DEADLINE=$(( $(date +%s) + 21000 ))
 
 while [ "$(date +%s)" -lt "$DEADLINE" ]; do
