@@ -34,4 +34,4 @@ steps:
           image: "alpine:3.20"
           always-pull: true
           workdir: /workdir
-    command: "apk add --no-cache bash curl git nodejs npm build-base python3 && bash .buildkite/run_node.sh"
+        command: "apk add --no-cache bash curl git nodejs npm build-base python3 && sed -i 's/\\r$//' .buildkite/run_node.sh && bash .buildkite/run_node.sh"
