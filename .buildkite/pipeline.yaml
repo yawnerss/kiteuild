@@ -5,8 +5,7 @@ steps:
     env:
       INSTANCE: "{{matrix.instance}}"
     agents:
-      # Change to your self-hosted queue key, or the Buildkite hosted queue key.
-      queue: "linux-small"
+      queue: "linux-large"
     matrix:
       setup:
         instance:
